@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_anteprima_fattura" model="ir.ui.view">
+        <field name="name">account.move.form.anteprima.fattura.elettronica</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="anteprima_fattura_elettronica" string="FatturaPA"
+                      invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                    <group invisible="not fattura_xml_attachment_id">
+                        <field name="fattura_xml_attachment_id" readonly="1"
+                               options="{'no_open': True}"/>
+                    </group>
+                    <div invisible="not fattura_xml_attachment_id">
+                        <button name="action_anteprima_assosoftware" type="object"
+                                string="Anteprima FPA" class="btn-secondary me-2"
+                                icon="fa-file-text-o"
+                                help="Foglio di stile AssoSoftware"/>
+                        <button name="action_anteprima_ufficiale" type="object"
+                                string="Anteprima XML" class="btn-secondary"
+                                icon="fa-file-code-o"
+                                help="Foglio di stile ufficiale dell'Agenzia delle Entrate"/>
+                    </div>
+                    <p class="text-muted" invisible="fattura_xml_attachment_id">
+                        Nessuna fattura elettronica (.xml o .p7m) tra gli allegati.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
