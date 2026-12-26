@@ -66,7 +66,9 @@ class AccountMove(models.Model):
     @api.model
     def _leggi_fattura_xml(self, allegato):
         """Albero XML della fattura (firma .p7m rimossa) oppure None."""
-        contenuto = allegato.raw or b''
+        # Il client web apre le schede con bin_size=True: senza azzerarlo
+        # 'raw' restituirebbe la dimensione del file, non il contenuto.
+        contenuto = allegato.with_context(bin_size=False).raw or b''
         varianti = [contenuto]
         if (allegato.name or '').lower().endswith('.p7m'):
             # Alcuni programmi salvano il .p7m come testo base64

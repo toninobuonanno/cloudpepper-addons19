@@ -51,6 +51,17 @@ class TestAnteprimaFattura(HttpCase):
             'altro.xml', b'<?xml version="1.0"?><ordine/>'
         ).fattura_xml_attachment_id)
 
+    def test_apertura_dal_browser(self):
+        # Il client web apre la scheda con bin_size=True: i campi binari
+        # contengono la dimensione, non il contenuto.
+        for nome, dati in (('IT01234567890_FPR01.xml', self.xml),
+                           ('IT01234567890_FPR01.xml.p7m', self.p7m)):
+            move = self._fattura(nome, dati)
+            letto = move.with_context(bin_size=True).web_read(
+                {'fattura_xml_attachment_id': {'fields': {'display_name': {}}}})
+            self.assertEqual(
+                letto[0]['fattura_xml_attachment_id']['display_name'], nome)
+
     def test_controller(self):
         move = self._fattura('IT01234567890_FPR01.xml.p7m', self.p7m)
         url = '/fattura_elettronica/anteprima/%s/%d'

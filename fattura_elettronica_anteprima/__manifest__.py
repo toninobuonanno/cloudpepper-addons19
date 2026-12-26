@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Fattura Elettronica - Anteprima XML e P7M',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Accounting/Localizations',
     'summary': 'Anteprima delle fatture elettroniche allegate (.xml e .p7m) '
                'con foglio di stile AssoSoftware e Agenzia delle Entrate',
